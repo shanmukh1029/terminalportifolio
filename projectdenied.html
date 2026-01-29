@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Secure Vault - ACCESS DENIED</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00ff41",
+                        "terminal-black": "#020202",
+                        "terminal-gray": "#121212",
+                        "danger": "#ff0000",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "monospace"],
+                        "mono": ["Space Grotesk", "monospace"],
+                    },
+                    animation: {
+                        'glitch': 'glitch 0.3s cubic-bezier(.25,.46,.45,.94) infinite both',
+                        'flicker': 'flicker 0.15s infinite',
+                        'flash-red': 'flash-red 0.8s infinite',
+                    },
+                    keyframes: {
+                        glitch: {
+                            '0%': { transform: 'translate(0)', opacity: '1' },
+                            '20%': { transform: 'translate(-2px, 1px)', opacity: '0.8' },
+                            '40%': { transform: 'translate(-2px, -1px)', opacity: '0.9' },
+                            '60%': { transform: 'translate(2px, 1px)', opacity: '0.8' },
+                            '80%': { transform: 'translate(2px, -1px)', opacity: '0.9' },
+                            '100%': { transform: 'translate(0)', opacity: '1' },
+                        },
+                        flicker: {
+                            '0%, 100%': { opacity: '0.05' },
+                            '50%': { opacity: '0.15' },
+                        },
+                        'flash-red': {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.3' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #00ff41;
+            --danger-color: #ff0000;
+        }
+        body {
+            background-color: #020202;
+        }
+        .reticle {
+            width: 700px;
+            height: 700px;
+            border: 1px solid rgba(255, 0, 0, 0.1);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            box-shadow: 0 0 100px rgba(255, 0, 0, 0.03);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, rgba(255,0,0,0), rgba(255,0,0,0) 50%, rgba(255,0,0,0.05) 50%, rgba(255,0,0,0.05));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .terminal-window {
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.2);
+        }
+        .biometric-scan {
+            filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.5));
+        }
+        .glow-red {
+            text-shadow: 0 0 12px rgba(255, 0, 0, 0.8);
+        }
+        .glow-border-red {
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+        .glitch-overlay {
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.05) 0px,
+                rgba(255, 255, 255, 0.05) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[#020202] text-white font-display overflow-hidden antialiased selection:bg-red-600 selection:text-white h-screen w-screen flex items-center justify-center">
+    <div class="fixed inset-0 z-0 bg-[#020202]"></div>
+    <div class="fixed inset-0 z-10 bg-red-900/5 animate-flicker pointer-events-none"></div>
+    <div class="reticle z-0"></div>
+    <div class="fixed inset-0 z-50 scanline opacity-60 pointer-events-none"></div>
+    <div class="relative z-10 w-full max-w-5xl px-4 flex flex-col items-center">
+        <div class="terminal-window w-full bg-black border border-red-600/60 rounded-sm flex flex-col overflow-hidden">
+            <header class="bg-red-950/20 border-b border-red-600/60 px-5 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-red-500 text-sm glow-red">lock_open</span>
+                    <span
+                        class="text-[11px] font-mono font-bold tracking-[0.25em] text-red-500 uppercase glow-red">~/ROOT/SECURE_VAULT/AUTHENTICATION_FAILURE</span>
+                </div>
+                <div class="flex gap-2">
+                    <div class="w-2 h-2 rounded-full border border-red-900"></div>
+                    <div class="w-2 h-2 rounded-full border border-red-900"></div>
+                    <div class="w-2 h-2 rounded-full bg-red-500 glow-red"></div>
+                </div>
+            </header>
+            <div class="flex flex-col md:flex-row min-h-[500px]">
+                <div
+                    class="flex-1 p-10 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-red-900/40">
+                    <div class="relative mb-14 biometric-scan">
+                        <div
+                            class="w-36 h-36 md:w-52 md:h-52 border-2 border-red-600/40 rounded-full flex items-center justify-center relative overflow-hidden bg-red-950/10 animate-glitch">
+                            <span
+                                class="material-symbols-outlined text-7xl md:text-9xl text-red-600 glow-red">fingerprint</span>
+                            <div class="absolute inset-0 glitch-overlay opacity-30"></div>
+                            <div
+                                class="absolute inset-0 bg-gradient-to-b from-transparent via-red-600/40 to-transparent h-16 w-full animate-[bounce_1s_infinite] opacity-80">
+                            </div>
+                        </div>
+                        <div
+                            class="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-black px-4 py-1 border border-red-600 text-[10px] text-red-500 font-mono tracking-[0.3em] uppercase glow-red glow-border-red whitespace-nowrap animate-flash-red">
+                            ACCESS_DENIED
+                        </div>
+                    </div>
+                    <div class="w-full max-w-sm space-y-8">
+                        <div class="space-y-3">
+                            <label class="block text-red-900 text-[10px] font-mono tracking-[0.4em] ml-1"
+                                for="token">AUTHORIZATION_TOKEN:</label>
+                            <div class="relative">
+                                <span
+                                    class="absolute left-4 top-1/2 -translate-y-1/2 text-red-600 font-mono text-base glow-red">&gt;</span>
+                                <input
+                                    class="w-full bg-red-950/10 border border-red-900 text-red-500 font-mono p-4 pl-10 focus:border-red-600 transition-all uppercase placeholder:text-red-950 text-sm tracking-widest"
+                                    id="token" readonly="" type="text" value="ERR_AUTH_FAIL" />
+                            </div>
+                        </div>
+                        <button onclick="window.location.href='project.html'"
+                            class="w-full border-2 border-red-600 bg-red-950/20 text-red-500 font-bold py-5 tracking-[0.5em] hover:bg-red-600 hover:text-black transition-all duration-500 text-xs glow-red glow-border-red uppercase">
+                            RETRY_AUTHENTICATION
+                        </button>
+                    </div>
+                </div>
+                <aside class="w-full md:w-72 bg-red-950/5 p-8 font-mono text-[11px] flex flex-col gap-8">
+                    <div class="space-y-6">
+                        <div class="space-y-2">
+                            <p class="text-red-900 uppercase tracking-tighter opacity-70">SECURITY_LEVEL</p>
+                            <p class="text-red-500 font-bold glow-red tracking-widest">CRITICAL</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-red-900 uppercase tracking-tighter opacity-70">ENCRYPTION</p>
+                            <p class="text-red-500 font-bold glow-red tracking-widest">AES-256-GCM</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-red-900 uppercase tracking-tighter opacity-70">IP_UPLINK</p>
+                            <p class="text-red-500 font-bold glow-red tracking-widest">192.168.1.XXX</p>
+                        </div>
+                    </div>
+                    <div class="mt-auto pt-8 border-t border-red-900/40">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse glow-red"></span>
+                            <span class="text-red-500 font-bold glow-red">STATUS:</span>
+                        </div>
+                        <p class="text-red-700 leading-relaxed uppercase tracking-tight text-[10px]">
+                            UNAUTHORIZED_ACCESS_DETECTED. INITIATING_SECURITY_COUNTERMEASURES.
+                        </p>
+                    </div>
+                    <div class="space-y-2 opacity-90 text-red-800">
+                        <p>&gt; [00:12:04] SESSION_START</p>
+                        <p>&gt; [00:12:05] HANDSHAKE_INIT</p>
+                        <p>&gt; [00:12:08] TOKEN_ANALYSIS</p>
+                        <p class="text-red-500 glow-red">&gt; [00:12:09] [FATAL] INVALID_TOKEN_DETECTED</p>
+                        <p class="text-red-500 glow-red">&gt; [00:12:10] [WARN] SYSTEM_LOCKDOWN_INITIATED <span
+                                class="cursor-blink inline-block w-2 h-4 bg-red-600 align-middle ml-1 glow-red"></span>
+                        </p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+        <footer class="mt-10 flex flex-col items-center gap-6">
+            <div class="flex gap-10 text-[10px] font-mono text-red-900 tracking-[0.3em] uppercase">
+                <span
+                    class="hover:text-red-400 cursor-pointer transition-all duration-300 hover:glow-red">Emergency_Reset</span>
+                <span
+                    class="hover:text-red-400 cursor-pointer transition-all duration-300 hover:glow-red">Breach_Logs</span>
+                <span
+                    class="hover:text-red-400 cursor-pointer transition-all duration-300 hover:glow-red">Contact_Admin</span>
+            </div>
+            <p class="text-[9px] font-mono text-red-950 uppercase tracking-[0.4em] opacity-40">
+                BUILD_SECURE_AUTH_V4.0 // ALERT_MODE_ENABLED // SECTOR_7_CYBER_DIVISION
+            </p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Uplink Successful - Encrypted Core Portfolio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary-color)",
+                        "terminal-black": "#0a0c08",
+                        "terminal-gray": "#1a2316",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "monospace"],
+                        "mono": ["Space Grotesk", "monospace"],
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #1a2316 1px, transparent 1px), linear-gradient(to bottom, #1a2316 1px, transparent 1px)",
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --primary-color: #80f20d;
+        }
+        body:has(#stealth-toggle:checked) {
+            --primary-color: #ffffff;
+        }
+        .cyber-grid {
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 100%);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .pulse-bg {
+            background: radial-gradient(circle at center, rgba(128, 242, 13, 0.05) 0%, transparent 70%);
+        }
+        body:has(#stealth-toggle:checked) .pulse-bg {
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+        }
+        #stealth-toggle:checked ~ label .toggle-knob {
+            transform: translateX(100%);
+            background-color: #ffffff;
+        }
+        #stealth-toggle:checked ~ label .status-off { display: none; }
+        #stealth-toggle:not(:checked) ~ label .status-on { display: none; }
+        .ascii-art {
+            line-height: 1.1;
+            font-family: monospace;
+            white-space: pre;
+        }
+    </style>
+</head>
+<body class="bg-terminal-black text-white font-display overflow-hidden antialiased selection:bg-primary selection:text-black h-screen">
+<div class="fixed inset-0 z-0 bg-terminal-black"></div>
+<div class="fixed inset-0 z-0 opacity-20 bg-grid-pattern cyber-grid transform scale-150 origin-center pointer-events-none"></div>
+<div class="fixed inset-0 z-0 pulse-bg pointer-events-none"></div>
+<div class="fixed inset-0 z-50 scanline opacity-10 pointer-events-none"></div>
+<div class="relative z-10 flex flex-col h-full">
+<header class="flex items-center justify-between border-b border-[#364922] bg-terminal-black/90 backdrop-blur-md px-6 py-3">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-xl">terminal</span>
+<span class="text-sm font-bold tracking-widest uppercase">~/ROOT/PORTFOLIO/UPLINK_SUCCESS</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1 bg-[#1a2310] border border-[#364922] rounded text-xs">
+<div class="flex items-center gap-1.5 font-mono">
+<span class="text-gray-500 uppercase">SESSION_TIME:</span>
+<span class="text-primary font-bold" id="session-timer">00:12:44</span>
+</div>
+<div class="w-[1px] h-3 bg-[#364922] mx-2"></div>
+<div class="flex items-center gap-2">
+<span class="text-gray-500 font-mono text-[10px] uppercase">STEALTH_MODE:</span>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="stealth-toggle" type="checkbox"/>
+<label class="flex items-center cursor-pointer" for="stealth-toggle">
+<div class="relative w-8 h-4 bg-[#0a0c08] border border-[#364922] rounded-sm transition-colors">
+<div class="toggle-knob absolute top-0.5 left-0.5 w-2.5 h-2.5 bg-primary rounded-sm transition-transform duration-200"></div>
+</div>
+<span class="ml-2 font-mono text-[10px] text-primary w-6">
+<span class="status-off">[OFF]</span>
+<span class="status-on">[ON]</span>
+</span>
+</label>
+</div>
+</div>
+</div>
+<div class="w-8 h-8 rounded bg-[#1a2310] border border-[#364922] flex items-center justify-center text-gray-400 hover:border-primary hover:text-primary cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-lg">settings</span>
+</div>
+</div>
+</header>
+<main class="flex-1 flex items-center justify-center p-6">
+<div class="w-full max-w-2xl flex flex-col items-center">
+<div class="w-full bg-[#0a0c08] border border-[#364922] shadow-2xl mb-12">
+<div class="bg-[#1a2310] px-4 py-2 border-b border-[#364922] flex justify-between items-center">
+<span class="text-[10px] font-mono text-primary font-bold tracking-widest uppercase">PROCESS_FINALIZATION_LOG</span>
+<div class="flex gap-1.5">
+<div class="w-2 h-2 rounded-full bg-[#364922]"></div>
+<div class="w-2 h-2 rounded-full bg-[#364922]"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+</div>
+<div class="p-4 font-mono text-[11px] md:text-xs space-y-1 text-primary/70">
+<div class="flex gap-3">
+<span class="text-primary font-bold">[OK]</span>
+<span>PACKET_FRAGMENTATION_COMPLETE</span>
+</div>
+<div class="flex gap-3">
+<span class="text-primary font-bold">[OK]</span>
+<span>ENCRYPTING_DATA_STREAM...</span>
+</div>
+<div class="flex gap-3">
+<span class="text-primary font-bold">[OK]</span>
+<span>UPLINK_ESTABLISHED_THROUGH_PROXY_NODE_7</span>
+</div>
+<div class="flex gap-3">
+<span class="text-primary font-bold">[OK]</span>
+<span>HANDSHAKE_PROTOCOL_VERIFIED</span>
+</div>
+<div class="flex gap-3 border-t border-[#364922]/30 mt-2 pt-2">
+<span class="text-primary font-bold">&gt;</span>
+<span class="text-white">UPLINK_STATUS: SUCCESSFUL_TRANSMISSION</span>
+</div>
+</div>
+</div>
+<div class="text-primary mb-8 select-none scale-75 md:scale-100">
+<div class="ascii-art text-[10px] font-bold">
+         ▄▄▄▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄▄▄ 
+        ▐░░░░░░░░░░░▌▐░░░░░░░░░░░▌
+        ▐░█▀▀▀▀▀▀▀▀▀ ▐░█▀▀▀▀▀▀▀▀▀ 
+        ▐░▌          ▐░▌          
+        ▐░▌          ▐░█▄▄▄▄▄▄▄▄▄ 
+        ▐░▌          ▐░░░░░░░░░░░▌
+        ▐░▌           ▀▀▀▀▀▀▀▀▀█░▌
+        ▐░▌                    ▐░▌
+        ▐░█▄▄▄▄▄▄▄▄▄  ▄▄▄▄▄▄▄▄▄█░▌
+        ▐░░░░░░░░░░░▌▐░░░░░░░░░░░▌
+         ▀▀▀▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀▀▀▀ 
+                    </div>
+<div class="flex justify-center mt-2">
+<div class="w-24 h-24 border-2 border-primary rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl">check</span>
+</div>
+</div>
+</div>
+<div class="text-center space-y-4 mb-12">
+<h2 class="text-2xl md:text-3xl font-bold text-white tracking-[0.2em] uppercase">MESSAGE_RELAY_SUCCESSFUL</h2>
+<div class="flex flex-col items-center gap-1 font-mono text-xs md:text-sm text-primary/60">
+<span>TARGET_COORDINATES:</span>
+<span class="text-primary font-bold tracking-widest bg-primary/10 px-4 py-1 border border-primary/20 rounded">CORE_UPLINK@SECTOR7.DEV</span>
+</div>
+</div>
+<a class="group relative px-10 py-4 bg-primary text-black font-bold text-sm tracking-[0.3em] rounded hover:bg-white transition-all duration-300 overflow-hidden flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-lg">keyboard_return</span>
+                    RETURN_TO_DASHBOARD [ESC]
+                    <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</a>
+</div>
+</main>
+<footer class="border-t border-[#364922]/50 bg-terminal-black py-4 px-6">
+<div class="flex flex-wrap justify-between items-center gap-4 text-[10px] text-gray-500 font-mono tracking-widest uppercase">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+                        UPLINK_SECURE: AES_GCM_256
+                    </div>
+<div class="hidden md:flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">public</span>
+                        LOC: SECTOR_7_TERMINAL_C
+                    </div>
+</div>
+<div>
+                    SYSTEM_ARCH: 0x8812_SECURE_KERNEL
+                </div>
+</div>
+</footer>
+</div>
+<script>
+        let seconds = 764; // Starting from a non-zero time for aesthetic
+        const timerElement = document.getElementById('session-timer');
+        setInterval(() => {
+            seconds++;
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            const timeString = [hrs, mins, secs]
+                .map(v => v < 10 ? "0" + v : v)
+                .join(":");
+            if (timerElement) {
+                timerElement.innerText = timeString;
+            }
+        }, 1000);
+    </script>
+
+</body></html>

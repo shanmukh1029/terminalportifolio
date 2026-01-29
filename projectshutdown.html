@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>System Lockdown - CRITICAL ALERT</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ff0000",
+                        "terminal-black": "#000000",
+                        "danger": "#ff0000",
+                        "lockdown-gray": "#2a2a2a",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "monospace"],
+                        "mono": ["Space Grotesk", "monospace"],
+                    },
+                    animation: {
+                        'glitch': 'glitch 0.2s cubic-bezier(.25,.46,.45,.94) infinite both',
+                        'flicker': 'flicker 0.1s infinite',
+                        'pulse-red': 'pulse-red 2s infinite',
+                        'scanline-move': 'scanline-move 8s linear infinite',
+                        'intense-glow': 'intense-glow 1.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        glitch: {
+                            '0%': { transform: 'translate(0)', opacity: '1' },
+                            '20%': { transform: 'translate(-3px, 2px)', opacity: '0.9' },
+                            '40%': { transform: 'translate(-3px, -2px)', opacity: '0.7' },
+                            '60%': { transform: 'translate(3px, 2px)', opacity: '0.9' },
+                            '80%': { transform: 'translate(3px, -2px)', opacity: '0.8' },
+                            '100%': { transform: 'translate(0)', opacity: '1' },
+                        },
+                        flicker: {
+                            '0%, 100%': { opacity: '0.1' },
+                            '50%': { opacity: '0.25' },
+                        },
+                        'pulse-red': {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.4' },
+                        },
+                        'scanline-move': {
+                            '0%': { transform: 'translateY(-100%)' },
+                            '100%': { transform: 'translateY(100%)' }
+                        },
+                        'intense-glow': {
+                            '0%, 100%': { boxShadow: '0 0 5px rgba(255, 0, 0, 0.4), inset 0 0 5px rgba(255, 0, 0, 0.2)' },
+                            '50%': { boxShadow: '0 0 25px rgba(255, 0, 0, 0.9), inset 0 0 15px rgba(255, 0, 0, 0.6)' }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        :root {
+            --danger-color: #ff0000;
+        }
+        body {
+            background-color: #000000;
+        }
+        .scanline-overlay {
+            background: linear-gradient(to bottom, rgba(255,0,0,0) 50%, rgba(255,0,0,0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .glow-red {
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.9), 0 0 30px rgba(255, 0, 0, 0.4);
+        }
+        .glow-border-red {
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+        }
+        .distort-effect {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 0, 0, 0.03) 0px,
+                rgba(255, 0, 0, 0.03) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 0.8s step-end infinite;
+        }
+        .moving-scanline {
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 0, 0, 0.1), transparent);
+            position: absolute;
+            width: 100%;
+            z-index: 40;
+        }
+        .abort-btn:hover {
+            animation: intense-glow 1s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-black text-red-500 font-display overflow-hidden antialiased selection:bg-red-600 selection:text-white h-screen w-screen flex items-center justify-center">
+    <div class="fixed inset-0 z-0 bg-black"></div>
+    <div class="fixed inset-0 z-10 bg-red-950/10 animate-flicker pointer-events-none"></div>
+    <div class="fixed inset-0 z-20 scanline-overlay opacity-80 pointer-events-none"></div>
+    <div class="moving-scanline animate-scanline-move pointer-events-none"></div>
+    <div class="distort-effect z-30"></div>
+    <a class="fixed top-8 right-8 z-[100] group" href="#">
+        <div class="abort-btn border border-red-600/60 bg-red-950/10 px-4 py-2 transition-all duration-300">
+            <span
+                class="font-mono text-[10px] md:text-xs font-bold tracking-[0.2em] text-red-500 group-hover:text-red-400">
+                ABORT_LOCKDOWN [ESC]
+            </span>
+        </div>
+    </a>
+    <div class="relative z-50 w-full max-w-6xl px-6 flex flex-col items-center">
+        <div class="mb-12 text-center animate-glitch">
+            <h1 class="text-3xl md:text-5xl font-black tracking-[0.4em] text-red-600 glow-red uppercase mb-2">
+                SYSTEM_COMPROMISED
+            </h1>
+            <p class="text-xl md:text-2xl font-bold tracking-[0.2em] text-red-500 animate-pulse-red">
+                EVACUATE_IMMEDIATELY
+            </p>
+        </div>
+        <div class="w-full flex flex-col items-center mb-16">
+            <div
+                class="text-[80px] md:text-[140px] font-mono font-bold text-red-600 glow-red leading-none tracking-tighter flex flex-col md:flex-row items-center gap-4">
+                <span class="text-2xl md:text-4xl tracking-[0.1em] opacity-80">LOCKDOWN_IN:</span>
+                <span id="countdown-timer" class="animate-glitch">00:00:10</span>
+            </div>
+        </div>
+        <div class="w-full max-w-4xl bg-black border-2 border-red-600/80 rounded-sm overflow-hidden glow-border-red">
+            <header class="bg-red-950/30 border-b border-red-600/80 px-6 py-2 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <span class="material-symbols-outlined text-red-600 text-lg">warning</span>
+                    <span
+                        class="text-[10px] font-mono font-bold tracking-[0.3em] text-red-500 uppercase">TERMINAL_OUTPUT
+                        // SEC_FAILURE_LOG</span>
+                </div>
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full border border-red-600 animate-pulse"></div>
+                </div>
+            </header>
+            <div class="p-8 font-mono text-sm md:text-base space-y-2 bg-red-950/5 min-h-[220px]">
+                <p class="text-red-400">&gt; [SIGNAL_INTERCEPTED] BRUTE_FORCE_DETECTED</p>
+                <p class="text-red-400">&gt; [THREAT_LEVEL] OMEGA</p>
+                <p class="text-red-600 font-bold">&gt; [SHUTTING_DOWN_PORTS...] <span
+                        class="text-white opacity-20">DONE</span></p>
+                <p class="text-red-600 font-bold">&gt; [PURGING_TEMPORARY_CACHE...] <span
+                        class="text-white opacity-20">78%</span></p>
+                <p class="text-red-600 font-bold">&gt; [ENCRYPTING_LOCAL_FILES...] <span
+                        class="text-white opacity-20">RUNNING</span></p>
+                <p class="text-red-600 font-bold">&gt; [DISABLING_EXTERNAL_I/O...] <span
+                        class="text-white opacity-20">WAITING</span></p>
+                <p class="text-red-600 font-bold">&gt; [INITIATING_CORE_MELTDOWN_PROTOCOL...]</p>
+                <p class="text-red-500 flex items-center gap-1">
+                    &gt; <span class="cursor-blink inline-block w-2.5 h-5 bg-red-600"></span>
+                </p>
+            </div>
+        </div>
+        <div class="mt-12 w-full max-w-sm">
+            <button
+                class="w-full border-2 border-lockdown-gray bg-lockdown-gray/20 text-lockdown-gray font-bold py-6 tracking-[0.6em] transition-all duration-500 text-sm uppercase cursor-not-allowed"
+                disabled="">
+                ACCESS_SUSPENDED
+            </button>
+        </div>
+        <footer class="mt-20 flex flex-col items-center gap-4">
+            <div
+                class="flex items-center gap-2 text-red-600/60 font-mono text-[10px] tracking-[0.4em] uppercase animate-pulse-red">
+                <span class="material-symbols-outlined text-xs">shield_lock</span>
+                ADMIN_OVERRIDE_REQUIRED
+            </div>
+            <div class="h-px w-64 bg-gradient-to-r from-transparent via-red-900/50 to-transparent"></div>
+            <p class="text-[9px] font-mono text-red-900 uppercase tracking-[0.5em] opacity-50">
+                VAULT_v4.0_FINAL_SHUTDOWN_SEQUENCE // NO_USER_INTERACTION_PERMITTED
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Countdown timer starting at 10 seconds
+        let timeLeft = 10;
+        const timerDisplay = document.getElementById('countdown-timer');
+
+        // Clear failed attempts when page loads (reset for next time)
+        sessionStorage.setItem('authFailedAttempts', '0');
+
+        const countdownInterval = setInterval(() => {
+            timeLeft--;
+
+            // Format as 00:00:SS
+            const seconds = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+            timerDisplay.textContent = '00:00:' + seconds;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdownInterval);
+                // Redirect to main portfolio page
+                window.location.href = 'santosh.html';
+            }
+        }, 1000);
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Access Granted - Portfolio Core</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#80f20d",
+                        "terminal-black": "#000000",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "monospace"],
+                        "mono": ["Space Grotesk", "monospace"],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glitch': 'glitch 0.2s ease-in-out infinite',
+                        'expand-dissolve': 'expand 1.5s forwards',
+                    },
+                    keyframes: {
+                        glitch: {
+                            '0%, 100%': { transform: 'translate(0)', opacity: '1' },
+                            '20%': { transform: 'translate(-2px, 2px)', opacity: '0.8' },
+                            '40%': { transform: 'translate(-2px, -2px)', opacity: '0.9' },
+                            '60%': { transform: 'translate(2px, 2px)', opacity: '0.8' },
+                            '80%': { transform: 'translate(2px, -2px)', opacity: '1' },
+                        },
+                        expand: {
+                            '0%': { transform: 'scale(1)', opacity: '1', filter: 'blur(0px)' },
+                            '100%': { transform: 'scale(1.2)', opacity: '0', filter: 'blur(10px)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .scanline {
+                background: linear-gradient(to bottom, transparent, transparent 50%, rgba(128, 242, 13, 0.05) 50%, rgba(128, 242, 13, 0.05));
+                background-size: 100% 4px;
+                pointer-events: none;
+            }
+            .glow-text {
+                text-shadow: 0 0 10px #80f20d, 0 0 20px #80f20d;
+            }
+            .glow-box {
+                box-shadow: 0 0 20px rgba(128, 242, 13, 0.3), inset 0 0 10px rgba(128, 242, 13, 0.3);
+            }
+            .soundwave-bar {
+                @apply bg-primary w-1 mx-[1px];
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-black text-white font-display overflow-hidden antialiased selection:bg-primary selection:text-black h-screen w-screen flex flex-col justify-center items-center">
+    <div class="fixed inset-0 z-50 scanline opacity-40 pointer-events-none"></div>
+    <div class="fixed top-8 right-8 z-40">
+        <button id="proceed-btn" onclick="proceedToDashboard()"
+            class="px-6 py-2 border border-primary text-primary font-mono text-xs uppercase tracking-[0.2em] hover:bg-primary hover:text-black transition-all duration-300 glow-box">
+            Proceed to Dashboard [ENTER]
+        </button>
+    </div>
+    <div class="relative z-10 w-full max-w-4xl px-12 flex flex-col items-center animate-glitch">
+        <div class="mb-12 flex flex-col items-center">
+            <div class="border-4 border-primary px-10 py-6 relative animate-pulse-slow">
+                <div class="absolute -top-3 -left-3 w-6 h-6 border-t-4 border-l-4 border-primary"></div>
+                <div class="absolute -top-3 -right-3 w-6 h-6 border-t-4 border-r-4 border-primary"></div>
+                <div class="absolute -bottom-3 -left-3 w-6 h-6 border-b-4 border-l-4 border-primary"></div>
+                <div class="absolute -bottom-3 -right-3 w-6 h-6 border-b-4 border-r-4 border-primary"></div>
+                <h1 class="text-primary font-mono text-5xl md:text-7xl font-black tracking-tighter glow-text">
+                    ACCESS_GRANTED
+                </h1>
+            </div>
+        </div>
+        <div class="w-full max-w-md font-mono space-y-4 border-t border-primary/20 pt-8">
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-primary/60 uppercase tracking-widest">Session_ID:</span>
+                <span class="text-primary font-bold">UX_DESIGNER_2024</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-primary/60 uppercase tracking-widest">Security_Level:</span>
+                <span class="text-primary font-bold px-2 bg-primary/10 border border-primary/30">ALPHA</span>
+            </div>
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-primary/60 uppercase tracking-widest">Encryption:</span>
+                <span class="text-primary font-bold">AES-256-GCM</span>
+            </div>
+            <div class="pt-6 flex flex-col items-center">
+                <div class="text-primary text-xs tracking-[0.3em] font-bold animate-pulse">
+                    REDIRECTING_TO_MAIN_DASHBOARD...
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed bottom-12 flex items-end justify-center h-8 gap-[2px] opacity-80">
+        <div class="soundwave-bar h-2 animate-pulse"></div>
+        <div class="soundwave-bar h-4 animate-pulse"></div>
+        <div class="soundwave-bar h-6 animate-pulse" style="animation-delay: 0.1s"></div>
+        <div class="soundwave-bar h-8 animate-pulse" style="animation-delay: 0.2s"></div>
+        <div class="soundwave-bar h-5 animate-pulse" style="animation-delay: 0.3s"></div>
+        <div class="soundwave-bar h-3 animate-pulse" style="animation-delay: 0.4s"></div>
+        <div class="soundwave-bar h-1 animate-pulse"></div>
+        <span
+            class="ml-4 font-mono text-[8px] text-primary self-center tracking-widest uppercase opacity-60">Success_Tone.wav</span>
+    </div>
+    <div class="fixed top-1/4 left-10 w-24 h-[1px] bg-primary/20"></div>
+    <div class="fixed bottom-1/4 right-10 w-24 h-[1px] bg-primary/20"></div>
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1px] h-20 bg-gradient-to-b from-primary/40 to-transparent">
+    </div>
+    <div class="fixed bottom-6 left-6 font-mono text-[10px] text-primary/40">
+        LAT: 40.7128° N | LON: 74.0060° W
+    </div>
+    <div class="fixed bottom-6 right-6 font-mono text-[10px] text-primary/40">
+        SYSTEM_UPTIME: 00:00:00:42
+    </div>
+
+    <script>
+        // Function to proceed to main dashboard
+        function proceedToDashboard() {
+            window.location.href = 'santosh.html';
+        }
+
+        // ENTER key listener
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                proceedToDashboard();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

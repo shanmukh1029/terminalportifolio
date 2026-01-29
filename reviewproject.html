@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Project Access Granted - Portfolio Core</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#80f20d",
+                        "terminal-black": "#0a0c08",
+                        "terminal-gray": "#1a2316",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "monospace"],
+                        "mono": ["Space Grotesk", "monospace"],
+                    },
+                }
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        .scanline {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .glow-green {
+            text-shadow: 0 0 10px rgba(128, 242, 13, 0.6), 0 0 20px rgba(128, 242, 13, 0.4);
+        }
+        .glow-box {
+            box-shadow: 0 0 20px rgba(128, 242, 13, 0.3), inset 0 0 10px rgba(128, 242, 13, 0.2);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-terminal-black text-white font-display overflow-x-hidden antialiased selection:bg-primary selection:text-black min-h-screen">
+    <div class="fixed inset-0 z-50 scanline opacity-20 pointer-events-none"></div>
+
+    <!-- Header -->
+    <header
+        class="sticky top-0 z-40 flex items-center justify-between border-b border-[#364922] bg-terminal-black/90 backdrop-blur-md px-6 py-3">
+        <div class="flex items-center gap-2 text-primary">
+            <span class="material-symbols-outlined text-xl">verified_user</span>
+            <span class="text-sm font-bold tracking-widest">~/ROOT/PORTFOLIO/PROJECT_REVIEW</span>
+        </div>
+        <a href="santosh.html"
+            class="px-4 py-2 border border-primary text-primary font-mono text-xs uppercase tracking-widest hover:bg-primary hover:text-black transition-colors">
+            RETURN_TO_DASHBOARD
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <!-- Success Banner -->
+        <div class="mb-12 p-6 border border-primary bg-primary/10 glow-box">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-4xl text-primary glow-green">check_circle</span>
+                <div>
+                    <h1 class="text-2xl font-bold text-primary glow-green">ACCESS_GRANTED</h1>
+                    <p class="text-gray-400 text-sm font-mono">Authorization verified. Project files decrypted
+                        successfully.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Details -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Project Info -->
+            <div class="lg:col-span-2 space-y-8">
+                <div class="border border-[#364922] bg-terminal-gray">
+                    <div class="bg-[#1a2310] px-4 py-3 border-b border-[#364922] flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-sm">folder_open</span>
+                        <span class="text-xs font-mono text-primary font-bold tracking-widest">PROJECT_DETAILS</span>
+                    </div>
+                    <div class="p-6 space-y-6">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-2">Fintech Dashboard V2.0</h2>
+                            <p class="text-gray-400 leading-relaxed">
+                                A comprehensive redesign of secure transaction flows for high-frequency trading
+                                platforms.
+                                This project focuses on creating an intuitive interface that handles real-time data
+                                visualization
+                                while maintaining the highest security standards.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 text-sm font-mono">
+                            <div class="p-4 bg-terminal-black border border-[#364922]">
+                                <p class="text-gray-500 text-xs mb-1">PROJECT_ID</p>
+                                <p class="text-primary font-bold">FIN-2024-0x4F92</p>
+                            </div>
+                            <div class="p-4 bg-terminal-black border border-[#364922]">
+                                <p class="text-gray-500 text-xs mb-1">STATUS</p>
+                                <p class="text-primary font-bold">COMPLETED</p>
+                            </div>
+                            <div class="p-4 bg-terminal-black border border-[#364922]">
+                                <p class="text-gray-500 text-xs mb-1">DURATION</p>
+                                <p class="text-primary font-bold">12 WEEKS</p>
+                            </div>
+                            <div class="p-4 bg-terminal-black border border-[#364922]">
+                                <p class="text-gray-500 text-xs mb-1">TEAM_SIZE</p>
+                                <p class="text-primary font-bold">8 MEMBERS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technologies Used -->
+                <div class="border border-[#364922] bg-terminal-gray">
+                    <div class="bg-[#1a2310] px-4 py-3 border-b border-[#364922] flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-sm">code</span>
+                        <span class="text-xs font-mono text-primary font-bold tracking-widest">TECH_STACK</span>
+                    </div>
+                    <div class="p-6 flex flex-wrap gap-3">
+                        <span
+                            class="px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-mono">React.js</span>
+                        <span
+                            class="px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-mono">TypeScript</span>
+                        <span
+                            class="px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-mono">Tailwind
+                            CSS</span>
+                        <span
+                            class="px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-mono">Node.js</span>
+                        <span
+                            class="px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-mono">PostgreSQL</span>
+                        <span
+                            class="px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-mono">WebSocket</span>
+                        <span
+                            class="px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-mono">D3.js</span>
+                        <span
+                            class="px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-mono">Redis</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Access Info -->
+                <div class="border border-[#364922] bg-terminal-gray">
+                    <div class="bg-[#1a2310] px-4 py-3 border-b border-[#364922]">
+                        <span class="text-xs font-mono text-primary font-bold tracking-widest">ACCESS_LOG</span>
+                    </div>
+                    <div class="p-4 space-y-3 font-mono text-xs">
+                        <div class="flex gap-2 text-primary">
+                            <span>[OK]</span>
+                            <span>TOKEN_VERIFIED</span>
+                        </div>
+                        <div class="flex gap-2 text-primary">
+                            <span>[OK]</span>
+                            <span>FILES_DECRYPTED</span>
+                        </div>
+                        <div class="flex gap-2 text-primary">
+                            <span>[OK]</span>
+                            <span>SESSION_ACTIVE</span>
+                        </div>
+                        <div class="flex gap-2 text-gray-500">
+                            <span>[INFO]</span>
+                            <span>VIEWING_PROJECT_0x4F92</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Info -->
+                <div class="border border-[#364922] bg-terminal-gray p-4 space-y-3 font-mono text-[10px]">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">ENCRYPTION:</span>
+                        <span class="text-primary">AES-256-GCM</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">CLEARANCE:</span>
+                        <span class="text-primary">LEVEL_ALPHA</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">SESSION_ID:</span>
+                        <span class="text-primary">0x8812</span>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="space-y-3">
+                    <button
+                        class="w-full bg-primary text-black font-bold py-3 text-xs tracking-[0.2em] hover:bg-white transition-colors flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg">download</span>
+                        DOWNLOAD_FILES
+                    </button>
+                    <a href="santosh.html"
+                        class="block w-full text-center border border-[#364922] text-gray-400 font-bold py-3 text-xs tracking-[0.2em] hover:border-primary hover:text-primary transition-colors">
+                        BACK_TO_PORTFOLIO
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#364922] mt-12 px-6 py-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center text-[10px] font-mono text-gray-500">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                SECURE_SESSION_ACTIVE
+            </div>
+            <div>© 2024 ENCRYPTED_CORE // PROJECT_VIEWER_V2.0</div>
+        </div>
+    </footer>
+</body>
+
+</html>

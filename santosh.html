@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Encrypted Core Portfolio V2</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "var(--primary-color)",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#192210",
+                        "terminal-black": "#0a0c08",
+                        "terminal-gray": "#1a2316",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "monospace"],
+                        "mono": ["Space Grotesk", "monospace"],
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #1a2316 1px, transparent 1px), linear-gradient(to bottom, #1a2316 1px, transparent 1px)",
+                    }
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        :root {
+            --primary-color: #80f20d;
+        }
+        body:has(#stealth-toggle:checked) {
+            --primary-color: #ffffff;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0c08; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #364922; 
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color); 
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        .cyber-grid {
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 100%);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: none;
+            border-color: var(--primary-color) !important;
+        }
+        #stealth-toggle:checked ~ label .toggle-knob {
+            transform: translateX(100%);
+            background-color: #ffffff;
+        }
+        #stealth-toggle:checked ~ label .status-off { display: none; }
+        #stealth-toggle:not(:checked) ~ label .status-on { display: none; }
+    </style>
+</head>
+
+<body
+    class="bg-terminal-black text-white font-display overflow-x-hidden antialiased selection:bg-primary selection:text-black">
+    <div class="fixed inset-0 z-0 bg-terminal-black"></div>
+    <div
+        class="fixed inset-0 z-0 opacity-20 bg-grid-pattern cyber-grid transform scale-150 origin-center pointer-events-none">
+    </div>
+    <div class="fixed inset-0 z-50 scanline opacity-10 pointer-events-none h-screen w-screen"></div>
+    <div class="relative z-10 flex min-h-screen flex-col">
+        <header
+            class="sticky top-0 z-40 flex items-center justify-between border-b border-[#364922] bg-terminal-black/90 backdrop-blur-md px-6 py-3">
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 text-primary">
+                    <span class="material-symbols-outlined text-xl">terminal</span>
+                    <span class="text-sm font-bold tracking-widest">~/ROOT/PORTFOLIO/CORE</span>
+                </div>
+            </div>
+            <div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+                <div class="flex items-center gap-6 text-xs tracking-widest">
+                    <a class="text-gray-400 hover:text-primary transition-colors duration-200" href="#">[ PROJECTS ]</a>
+                    <a class="text-gray-400 hover:text-primary transition-colors duration-200" href="#">[ LOGS ]</a>
+                    <a class="text-gray-400 hover:text-primary transition-colors duration-200" href="#">[ ABOUT ]</a>
+                </div>
+                <div class="h-4 w-[1px] bg-[#364922]"></div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-3 px-3 py-1 bg-[#1a2310] border border-[#364922] rounded text-xs">
+                        <div class="flex items-center gap-2 text-primary">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            NET_STATUS: ONLINE
+                        </div>
+                        <div class="w-[1px] h-3 bg-[#364922]"></div>
+                        <div class="flex items-center gap-1.5 font-mono">
+                            <span class="text-gray-500">SESSION_TIME:</span>
+                            <span class="text-primary font-bold" id="session-timer">00:00:00</span>
+                        </div>
+                        <div class="w-[1px] h-3 bg-[#364922]"></div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-gray-500 font-mono text-[10px]">STEALTH_MODE:</span>
+                            <div class="relative inline-flex items-center cursor-pointer">
+                                <input class="sr-only peer" id="stealth-toggle" type="checkbox" />
+                                <label class="flex items-center cursor-pointer" for="stealth-toggle">
+                                    <div
+                                        class="relative w-8 h-4 bg-[#0a0c08] border border-[#364922] rounded-sm transition-colors">
+                                        <div
+                                            class="toggle-knob absolute top-0.5 left-0.5 w-2.5 h-2.5 bg-primary rounded-sm transition-transform duration-200">
+                                        </div>
+                                    </div>
+                                    <span class="ml-2 font-mono text-[10px] text-primary w-6">
+                                        <span class="status-off">[OFF]</span>
+                                        <span class="status-on">[ON]</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="settings-btn" onclick="toggleSettingsModal()"
+                        class="w-8 h-8 rounded bg-[#1a2310] border border-[#364922] flex items-center justify-center text-gray-400 hover:border-primary hover:text-primary cursor-pointer transition-colors">
+                        <span class="material-symbols-outlined text-lg">settings</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="flex flex-1 flex-col lg:flex-row max-w-[1600px] mx-auto w-full">
+            <div class="flex-1 flex flex-col border-r border-[#364922]/50 min-h-screen relative">
+                <section class="px-6 py-12 md:px-16 md:py-20 lg:pt-32 relative overflow-hidden">
+                    <div class="absolute top-10 right-10 text-[#364922] opacity-50 select-none hidden md:block">
+                        <svg fill="none" height="200" stroke="currentColor" viewBox="0 0 100 100" width="200">
+                            <circle cx="50" cy="50" r="40" stroke-dasharray="4 4" stroke-width="0.5"></circle>
+                            <circle cx="50" cy="50" r="30" stroke-width="0.5"></circle>
+                            <path d="M50 10 V90 M10 50 H90" stroke-width="0.5"></path>
+                        </svg>
+                    </div>
+                    <div class="max-w-3xl relative z-10">
+                        <div
+                            class="inline-flex items-center gap-2 text-primary/80 text-xs md:text-sm font-medium tracking-widest mb-6 border border-[#364922] bg-[#1a2310]/50 px-3 py-1 rounded w-fit">
+                            <span class="material-symbols-outlined text-sm">lock_open</span>
+                            SYSTEM_READY... INITIALIZING UPLINK
+                        </div>
+                        <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold leading-none tracking-tight mb-8">
+                            <span class="block text-white mb-2">DECRYPTING</span>
+                            <span
+                                class="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-600">VISUAL_EXPERIENCES<span
+                                    class="text-primary cursor-blink">_</span></span>
+                        </h1>
+                        <p
+                            class="text-gray-400 text-lg md:text-xl max-w-xl leading-relaxed border-l-2 border-primary/50 pl-6 mb-10">
+                            Senior UI/UX Architect based in Sector 7 [New York]. Specializing in high-fidelity
+                            interfaces and encrypted design systems.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button
+                                class="group relative px-6 py-3 bg-primary text-black font-bold text-sm tracking-widest rounded hover:bg-white transition-colors duration-300 overflow-hidden">
+                                <span class="relative z-10 flex items-center gap-2">
+                                    INITIATE_PROTOCOL
+                                    <span
+                                        class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                                </span>
+                            </button>
+                            <button
+                                class="px-6 py-3 bg-transparent border border-[#364922] text-white font-bold text-sm tracking-widest rounded hover:border-primary hover:text-primary transition-colors duration-300">
+                                VIEW_DOCUMENTATION
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <section class="px-6 py-12 md:px-16 border-t border-[#364922]/50">
+                    <div class="flex flex-col gap-2 mb-12">
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">folder_zip</span>
+                            ENCRYPTED_FILES
+                        </h2>
+                        <p class="text-gray-500 text-sm font-mono">&gt; HOVER TO DECRYPT DATA PACKETS</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div onclick="window.location.href='project.html'"
+                            class="group relative h-80 rounded border border-[#364922] bg-[#1a2310] overflow-hidden hover:border-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(var(--primary-color),0.15)] cursor-pointer">
+                            <div
+                                class="absolute inset-0 flex flex-col justify-center items-center p-6 bg-[#0a0c08] group-hover:opacity-0 transition-opacity duration-500 z-20">
+                                <span
+                                    class="material-symbols-outlined text-4xl text-[#364922] mb-4 group-hover:text-primary transition-colors">lock</span>
+                                <div class="text-center">
+                                    <h3 class="text-lg font-bold text-gray-400 mb-1">FILE_0x4F92.DAT</h3>
+                                    <p class="text-xs text-[#364922] font-mono tracking-wider">ACCESS RESTRICTED</p>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 z-10 flex flex-col">
+                                <div class="h-1/2 w-full bg-[#1a2310] relative overflow-hidden">
+                                    <div class="w-full h-full bg-cover bg-center opacity-60 group-hover:opacity-100 transition-opacity duration-500 grayscale group-hover:grayscale-0"
+                                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwFAdfppGHINBfeAsNce1HhzsEsXVlJFHacuawSLUbMvsz2298SV3wUjTTJ4tzscYffITYir4-uY9K3bOeWhCLx3ok3YQs49fYZgXsRMnrZfKShXxWAqkB2EAx2li0SbmWqPlWLPjsZBqcqlT3P7ogh32M_cMbSRx-UAZx2U7gyl-8NXfFxjecv4jp8TV11JDz89-qvwIMtg-OZreoBWMzCQo2plsteMCLNuGJtW2xbsl-eO11nTPhWf9WvsVzDZa_-qM77IpiNN0E');">
+                                    </div>
+                                    <div
+                                        class="absolute top-0 left-0 bg-primary text-black text-[10px] font-bold px-2 py-1">
+                                        DECRYPTED</div>
+                                </div>
+                                <div
+                                    class="h-1/2 p-6 flex flex-col justify-between bg-gradient-to-b from-[#1a2310] to-[#0a0c08]">
+                                    <div>
+                                        <h3
+                                            class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                                            Fintech Dashboard</h3>
+                                        <p class="text-sm text-gray-400 leading-relaxed">Redesigning secure transaction
+                                            flows for high-frequency trading platforms.</p>
+                                    </div>
+                                    <div class="flex justify-between items-end border-t border-[#364922] pt-4 mt-2">
+                                        <span class="text-xs text-gray-500">V.2.0.4</span>
+                                        <span
+                                            class="text-primary text-xs font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                            ACCESS_FILE <span
+                                                class="material-symbols-outlined text-[14px]">arrow_right_alt</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div onclick="window.location.href='project.html'"
+                            class="group relative h-80 rounded border border-[#364922] bg-[#1a2310] overflow-hidden hover:border-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(var(--primary-color),0.15)] cursor-pointer">
+                            <div
+                                class="absolute inset-0 flex flex-col justify-center items-center p-6 bg-[#0a0c08] group-hover:opacity-0 transition-opacity duration-500 z-20">
+                                <span
+                                    class="material-symbols-outlined text-4xl text-[#364922] mb-4 group-hover:text-primary transition-colors">shield_lock</span>
+                                <div class="text-center">
+                                    <h3 class="text-lg font-bold text-gray-400 mb-1">FILE_0x9A21.DAT</h3>
+                                    <p class="text-xs text-[#364922] font-mono tracking-wider">ENCRYPTION: AES-256</p>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 z-10 flex flex-col">
+                                <div class="h-1/2 w-full bg-[#1a2310] relative overflow-hidden">
+                                    <div class="w-full h-full bg-cover bg-center opacity-60 group-hover:opacity-100 transition-opacity duration-500 grayscale group-hover:grayscale-0"
+                                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5paSk5fBkSJctaOHOxe7UXkcAk3aGcXOz0a_vJ4XW4h4dS1X1XnBZSUHr3-phEt8lCgra99rTw-QcSXCUi_s2Djzm4-XqwXpQbJV7K3hzkdmO5bkIpzybgewevdeY3N0Es-WjiwpcuPlME61lLiltaQA6AADYEiddWUX63dv6xDXA8SuGK76oBGy-lj82kGk2b3bTb7QlrDu1oJKyplgulzdufjta4ebDrRu9k-U99aNwG51jvRNyeYYdXp372e6dcnUmbFnjmZ7J');">
+                                    </div>
+                                    <div
+                                        class="absolute top-0 left-0 bg-primary text-black text-[10px] font-bold px-2 py-1">
+                                        DECRYPTED</div>
+                                </div>
+                                <div
+                                    class="h-1/2 p-6 flex flex-col justify-between bg-gradient-to-b from-[#1a2310] to-[#0a0c08]">
+                                    <div>
+                                        <h3
+                                            class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                                            E-Commerce Protocol</h3>
+                                        <p class="text-sm text-gray-400 leading-relaxed">Optimizing conversion vectors
+                                            for global digital marketplaces.</p>
+                                    </div>
+                                    <div class="flex justify-between items-end border-t border-[#364922] pt-4 mt-2">
+                                        <span class="text-xs text-gray-500">V.1.5.0</span>
+                                        <span
+                                            class="text-primary text-xs font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                            ACCESS_FILE <span
+                                                class="material-symbols-outlined text-[14px]">arrow_right_alt</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div onclick="window.location.href='project.html'"
+                            class="group relative h-80 rounded border border-[#364922] bg-[#1a2310] overflow-hidden hover:border-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(var(--primary-color),0.15)] cursor-pointer">
+                            <div
+                                class="absolute inset-0 flex flex-col justify-center items-center p-6 bg-[#0a0c08] group-hover:opacity-0 transition-opacity duration-500 z-20">
+                                <span
+                                    class="material-symbols-outlined text-4xl text-[#364922] mb-4 group-hover:text-primary transition-colors">memory</span>
+                                <div class="text-center">
+                                    <h3 class="text-lg font-bold text-gray-400 mb-1">FILE_0xB388.DAT</h3>
+                                    <p class="text-xs text-[#364922] font-mono tracking-wider">BIOMETRIC REQ.</p>
+                                </div>
+                            </div>
+                            <div class="absolute inset-0 z-10 flex flex-col">
+                                <div class="h-1/2 w-full bg-[#1a2310] relative overflow-hidden">
+                                    <div class="w-full h-full bg-cover bg-center opacity-60 group-hover:opacity-100 transition-opacity duration-500 grayscale group-hover:grayscale-0"
+                                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDh7VmtKNyQMZ5nvFgbFNzgVp-UcM3yBN7esW9cMcb0ipVhOVHoj7eVPpC9kmTJoDZZdZs-ysnmRDjPNWVr2n-MgSaJz77gglMYWn-LMvCWRqVXWCBp4JLdLjOIGoMFfeyfjl3W5-yg73djb_r7PAAX3YBOph1fJk7R0DpFNcJKfMmR9Ix4k35SOuT2l7TxpB7W0yQu-UG3R0mrnVZI58mkvZ2_C8qxsvw2FwydB0yoQMTWoVFzH8YB80kevFOVIOh-ctJsyn2XnSQl');">
+                                    </div>
+                                    <div
+                                        class="absolute top-0 left-0 bg-primary text-black text-[10px] font-bold px-2 py-1">
+                                        DECRYPTED</div>
+                                </div>
+                                <div
+                                    class="h-1/2 p-6 flex flex-col justify-between bg-gradient-to-b from-[#1a2310] to-[#0a0c08]">
+                                    <div>
+                                        <h3
+                                            class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">
+                                            Neural Interface</h3>
+                                        <p class="text-sm text-gray-400 leading-relaxed">Building trust through
+                                            transparent AI interaction patterns.</p>
+                                    </div>
+                                    <div class="flex justify-between items-end border-t border-[#364922] pt-4 mt-2">
+                                        <span class="text-xs text-gray-500">V.4.2.1</span>
+                                        <span
+                                            class="text-primary text-xs font-bold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                            ACCESS_FILE <span
+                                                class="material-symbols-outlined text-[14px]">arrow_right_alt</span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="px-6 py-12 md:px-16 border-t border-[#364922]/50 bg-terminal-black/30">
+                    <div class="flex flex-col gap-2 mb-10">
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">person</span>
+                            ABOUT_ME
+                        </h2>
+                        <p class="text-gray-500 text-sm font-mono">&gt; ACCESSING BIOLOGICAL DATA STORAGE...</p>
+                    </div>
+                    <div class="w-full border border-[#364922] bg-[#0a0c08] shadow-2xl relative overflow-hidden">
+                        <div class="bg-[#1a2310] border-b border-[#364922] px-4 py-2 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="material-symbols-outlined text-primary text-sm">settings_accessibility</span>
+                                <span class="text-[10px] font-mono text-primary font-bold tracking-[0.2em]">HUMAN_LAYER:
+                                    ENABLED</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 border border-[#364922]"></div>
+                                <div class="w-3 h-3 border border-[#364922]"></div>
+                                <div class="w-3 h-3 border border-primary bg-primary/20"></div>
+                            </div>
+                        </div>
+                        <div class="p-8 font-mono text-sm md:text-base leading-relaxed text-gray-300">
+                            <div class="mb-6 flex items-start gap-4">
+                                <span class="text-primary opacity-50 select-none">01</span>
+                                <p>Beyond the code and pixels, I am a <span
+                                        class="text-white font-bold">multidisciplinary designer</span> obsessed with the
+                                    intersection of human intuition and digital efficiency.</p>
+                            </div>
+                            <div class="mb-6 flex items-start gap-4">
+                                <span class="text-primary opacity-50 select-none">02</span>
+                                <p>For over 8 years, I have been architecting interfaces that feel as responsive as
+                                    biological reflexes. I believe that <span class="text-primary">great design is
+                                        invisible</span>—it is a seamless uplink between the user's intent and the
+                                    machine's execution.</p>
+                            </div>
+                            <div class="mb-6 flex items-start gap-4">
+                                <span class="text-primary opacity-50 select-none">03</span>
+                                <p>My methodology integrates deep <span class="text-white font-bold">UX research</span>
+                                    with high-fidelity visual craft. Whether building secure fintech gateways or complex
+                                    neural interfaces, I prioritize security, clarity, and aesthetic precision.</p>
+                            </div>
+                            <div class="mb-6 flex items-start gap-4">
+                                <span class="text-primary opacity-50 select-none">04</span>
+                                <p>Current status: Exploring the frontier of <span class="text-white">Generative
+                                        UI</span> and decentralized interaction patterns.</p>
+                            </div>
+                            <div class="mt-8 mb-6 flex items-start gap-4">
+                                <span class="text-primary opacity-50 select-none">05</span>
+                                <div class="w-full">
+                                    <a class="group/cmd inline-flex items-center gap-2 hover:text-primary transition-colors duration-200"
+                                        href="./resume.pdf">
+                                        <span class="text-gray-400 group-hover/cmd:text-primary">[guest@portfolio
+                                            ~]$</span>
+                                        <span class="text-primary font-bold tracking-tight">get ./resume.pdf</span>
+                                        <span class="w-2 h-4 bg-primary cursor-blink ml-1"></span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="mt-8 pt-6 border-t border-[#364922]/30 flex items-center gap-4 text-xs">
+                                <span class="px-2 py-1 bg-[#1a2310] border border-[#364922] text-primary">BIO_CHECKSUM:
+                                    PASSED</span>
+                                <span class="px-2 py-1 bg-[#1a2310] border border-[#364922] text-primary">HEARTBEAT:
+                                    NOMINAL</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="px-6 py-12 md:px-16 border-t border-[#364922]/50 bg-terminal-black/30">
+                    <div class="flex flex-col gap-2 mb-12">
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">analytics</span>
+                            SYSTEM_DIAGNOSTIC
+                        </h2>
+                        <p class="text-gray-500 text-sm font-mono">&gt; ANALYZING CORE ARCHITECTURE MODULES...</p>
+                    </div>
+                    <div class="flex flex-col lg:flex-row gap-8">
+                        <div class="flex-1 space-y-8">
+                            <div class="space-y-6">
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-mono tracking-widest">
+                                        <span class="text-primary">CORE_UI/UX_ENGINE: 98%</span>
+                                        <span class="text-white opacity-80">[OPTIMIZED]</span>
+                                    </div>
+                                    <div class="h-2 bg-[#1a2310] border border-[#364922] w-full relative">
+                                        <div class="h-full bg-primary" style="width: 98%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-mono tracking-widest">
+                                        <span class="text-primary">FRONTEND_ARCHITECTURE: 92%</span>
+                                        <span class="text-white opacity-80">[STABLE]</span>
+                                    </div>
+                                    <div class="h-2 bg-[#1a2310] border border-[#364922] w-full relative">
+                                        <div class="h-full bg-primary" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-mono tracking-widest">
+                                        <span class="text-primary">VISUAL_SYNTHESIS: 85%</span>
+                                        <span class="text-white opacity-80">[ACTIVE]</span>
+                                    </div>
+                                    <div class="h-2 bg-[#1a2310] border border-[#364922] w-full relative">
+                                        <div class="h-full bg-primary" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-xs font-mono tracking-widest">
+                                        <span class="text-primary">INTERACTION_LOGIC: 95%</span>
+                                        <span class="text-white opacity-80">[OPTIMIZED]</span>
+                                    </div>
+                                    <div class="h-2 bg-[#1a2310] border border-[#364922] w-full relative">
+                                        <div class="h-full bg-primary" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="w-full lg:w-80 bg-[#0a0c08] border border-[#364922] flex flex-col font-mono text-[10px] min-h-[250px] shadow-lg">
+                            <div
+                                class="bg-[#1a2310] px-3 py-2 border-b border-[#364922] flex items-center justify-between">
+                                <span class="text-primary font-bold">DEBUG_CONSOLE</span>
+                                <div class="flex gap-1.5">
+                                    <div class="w-1.5 h-1.5 bg-red-900 rounded-full"></div>
+                                    <div class="w-1.5 h-1.5 bg-yellow-900 rounded-full"></div>
+                                    <div class="w-1.5 h-1.5 bg-primary rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="p-3 space-y-1.5 overflow-y-auto max-h-[200px]">
+                                <div class="text-gray-500">&gt; loading_dependencies...</div>
+                                <div class="flex gap-2 text-primary">
+                                    <span>[OK]</span>
+                                    <span>dep.figma_v1.2.4 loaded</span>
+                                </div>
+                                <div class="flex gap-2 text-primary">
+                                    <span>[OK]</span>
+                                    <span>dep.tailwind_core loaded</span>
+                                </div>
+                                <div class="flex gap-2 text-primary">
+                                    <span>[OK]</span>
+                                    <span>dep.framer_motion_lib loaded</span>
+                                </div>
+                                <div class="flex gap-2 text-primary">
+                                    <span>[OK]</span>
+                                    <span>dep.adobe_creative_suite loaded</span>
+                                </div>
+                                <div class="flex gap-2 text-primary">
+                                    <span>[OK]</span>
+                                    <span>dep.typescript_engine loaded</span>
+                                </div>
+                                <div class="flex gap-2 text-primary">
+                                    <span>[OK]</span>
+                                    <span>dep.three_js_renderer loaded</span>
+                                </div>
+                                <div class="flex gap-2 text-primary">
+                                    <span>[OK]</span>
+                                    <span>dep.git_vcs_core loaded</span>
+                                </div>
+                                <div class="flex gap-2 text-gray-500">
+                                    <span class="animate-pulse">&gt;</span>
+                                    <span>awaiting_next_instruction</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="px-6 py-12 md:px-16 border-t border-[#364922]/50 bg-terminal-black/50">
+                    <div class="flex flex-col gap-2 mb-12">
+                        <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">sensors</span>
+                            ESTABLISH_UPLINK
+                        </h2>
+                        <p class="text-gray-500 text-sm font-mono">&gt; SECURE PROTOCOL INITIATED. WAITING FOR PAYLOAD.
+                        </p>
+                    </div>
+                    <div class="flex flex-col lg:flex-row gap-8">
+                        <div class="flex-1 space-y-6">
+                            <div class="space-y-4">
+                                <div class="group">
+                                    <label class="block text-primary text-xs font-mono tracking-widest mb-2"
+                                        for="sender_id">SENDER_ID:</label>
+                                    <input
+                                        class="w-full bg-[#1a2310]/30 border border-[#364922] text-white font-mono p-3 focus:border-primary transition-colors"
+                                        id="sender_id" placeholder="[NAME / ENTITY_TYPE]" type="text" />
+                                </div>
+                                <div class="group">
+                                    <label class="block text-primary text-xs font-mono tracking-widest mb-2"
+                                        for="encryption_key">ENCRYPTION_KEY_EMAIL:</label>
+                                    <input
+                                        class="w-full bg-[#1a2310]/30 border border-[#364922] text-white font-mono p-3 focus:border-primary transition-colors"
+                                        id="encryption_key" placeholder="[USER@DOMAIN.LOCAL]" type="email" />
+                                </div>
+                                <div class="group">
+                                    <label class="block text-primary text-xs font-mono tracking-widest mb-2"
+                                        for="payload_message">PAYLOAD_MESSAGE:</label>
+                                    <textarea
+                                        class="w-full bg-[#1a2310]/30 border border-[#364922] text-white font-mono p-3 min-h-[150px] focus:border-primary transition-colors"
+                                        id="payload_message" placeholder="[ENCRYPTED_DATA_PACKET_CONTENT]"></textarea>
+                                </div>
+                            </div>
+                            <button
+                                class="w-full bg-primary text-black font-bold py-4 tracking-[0.2em] hover:brightness-110 hover:shadow-[0_0_20px_rgba(128,242,13,0.5)] transition-all duration-300 flex items-center justify-center gap-2">
+                                EXECUTE_UPLINK
+                                <span class="material-symbols-outlined">send</span>
+                            </button>
+                        </div>
+                        <div
+                            class="w-full lg:w-72 bg-[#0a0c08] border border-[#364922] flex flex-col font-mono text-[10px] h-fit">
+                            <div
+                                class="bg-[#1a2310] px-3 py-1 border-b border-[#364922] flex items-center justify-between">
+                                <span class="text-gray-400">UPLINK_STATUS</span>
+                                <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            </div>
+                            <div class="p-3 space-y-2">
+                                <div class="flex gap-2">
+                                    <span class="text-gray-500">[00:00]</span>
+                                    <span class="text-gray-400">LISTENING...</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="text-gray-500">[00:05]</span>
+                                    <span class="text-primary">[VALIDATING_SENDER...]</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="text-gray-500">[00:08]</span>
+                                    <span class="text-primary">[SUCCESS]</span>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="text-gray-500">[00:10]</span>
+                                    <span class="text-gray-400">READY_FOR_TRANSMISSION</span>
+                                </div>
+                                <div class="mt-4 pt-4 border-t border-[#364922]/50">
+                                    <p class="text-gray-600">ENCRYPTION: AES-GCM</p>
+                                    <p class="text-gray-600">COMPRESSION: LZMA</p>
+                                    <p class="text-gray-600">UPLINK: ACTIVE</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <footer class="border-t border-[#364922]/50 bg-terminal-black">
+                    <div class="flex flex-col">
+                        <a class="group block w-full bg-primary py-12 md:py-20 px-6 md:px-16 transition-all duration-300 hover:brightness-105 hover:shadow-[0_0_40px_rgba(128,242,13,0.4)]"
+                            href="mailto:core_uplink@sector7.dev">
+                            <div class="flex flex-col gap-2">
+                                <span class="text-black font-mono text-xs font-bold tracking-[0.3em]">PRIMARY_CTA:
+                                    INITIATE_DIRECT_UPLINK</span>
+                                <h2
+                                    class="text-4xl md:text-6xl lg:text-8xl font-bold text-black break-all tracking-tighter">
+                                    CORE_UPLINK@SECTOR7.DEV
+                                </h2>
+                                <div class="flex items-center gap-4 mt-6">
+                                    <div class="h-[2px] w-12 bg-black"></div>
+                                    <span class="text-black font-bold text-sm tracking-widest">SEND_DATA_PACKET</span>
+                                </div>
+                            </div>
+                        </a>
+                        <div class="px-6 py-8 md:px-16 flex flex-col gap-6">
+                            <div class="flex flex-wrap gap-6 items-center">
+                                <a class="font-mono text-[10px] md:text-xs text-gray-500 hover:text-primary transition-all duration-200"
+                                    href="#">./linkedin</a>
+                                <a class="font-mono text-[10px] md:text-xs text-gray-500 hover:text-primary transition-all duration-200"
+                                    href="#">./github</a>
+                                <a class="font-mono text-[10px] md:text-xs text-gray-500 hover:text-primary transition-all duration-200"
+                                    href="#">./twitter</a>
+                            </div>
+                            <div
+                                class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-[10px] md:text-xs text-gray-500 font-mono tracking-widest">
+                                <div class="flex flex-wrap gap-8">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+                                        MOUNT_POINT: /DEV/SDA1 [PRIMARY]
+                                    </div>
+                                    <div class="flex items-center gap-2 uppercase">
+                                        <span class="material-symbols-outlined text-[14px]">terminal</span>
+                                        Kernel_Ver: 5.15.0-76-GENERIC
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-[14px]">memory</span>
+                                        BUFFER_ALLOC: 4096KB
+                                    </div>
+                                </div>
+                                <div class="flex flex-col md:items-end gap-1 uppercase">
+                                    <span>© 2024 ENCRYPTED_CORE // DESIGN_SYSTEMS_INTL</span>
+                                    <span class="text-[9px] text-[#364922]">BUILD_PATCH_8932.A_REV_04</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+            <aside
+                class="hidden lg:flex w-80 flex-col bg-terminal-black border-l border-[#364922] sticky top-[61px] h-[calc(100vh-61px)]">
+                <div class="p-3 bg-[#1a2310] border-b border-[#364922] flex justify-between items-center">
+                    <span class="text-xs font-bold text-white tracking-widest">SYSTEM_LOG</span>
+                    <div class="flex gap-1">
+                        <div class="w-2 h-2 rounded-full bg-gray-600"></div>
+                        <div class="w-2 h-2 rounded-full bg-gray-600"></div>
+                        <div class="w-2 h-2 rounded-full bg-primary"></div>
+                    </div>
+                </div>
+                <div class="flex-1 p-4 font-mono text-xs overflow-y-auto space-y-3 scrollbar-hide">
+                    <div class="opacity-50 space-y-1 text-gray-400">
+                        <p>&gt; [08:00:01] BOOT_SEQUENCE_INITIATED</p>
+                        <p>&gt; [08:00:02] LOADING_MODULES: UI, UX, 3D</p>
+                        <p>&gt; [08:00:02] ... DONE</p>
+                        <p>&gt; [08:00:05] CONNECTING TO SECURE SERVER...</p>
+                        <p class="text-primary">&gt; [08:00:06] CONNECTION_ESTABLISHED (2ms)</p>
+                        <p>&gt; [08:00:07] USER DETECTED: UNKNOWN_ENTITY</p>
+                        <p>&gt; [08:00:07] ASSIGNING GUEST_ID: 0x8812</p>
+                    </div>
+                    <div class="h-px bg-[#364922] w-full my-2"></div>
+                    <div class="space-y-2">
+                        <div class="flex gap-2">
+                            <span class="text-gray-500">[08:01:22]</span>
+                            <span class="text-white">RENDERING PARALLAX GRID...</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-gray-500">[08:01:23]</span>
+                            <span class="text-primary">GRID_RENDER: SUCCESS</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-gray-500">[08:05:42]</span>
+                            <span class="text-white">ACCESSING UPLINK_MODULE...</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-gray-500">[08:05:43]</span>
+                            <span class="text-primary">UPLINK: STANDBY</span>
+                            <span class="animate-pulse bg-primary w-2 h-4 block"></span>
+                        </div>
+                    </div>
+                    <div class="mt-8 p-3 border border-dashed border-[#364922] rounded bg-[#1a2310]/50 relative">
+                        <p class="text-[10px] text-gray-500 mb-1">MEMORY USAGE</p>
+                        <div class="h-1 w-full bg-gray-800 rounded overflow-hidden">
+                            <div class="h-full bg-primary w-[42%]"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] mt-1 text-primary">
+                            <span>42%</span>
+                            <span>8GB / 16GB</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+        <footer
+            class="lg:hidden fixed bottom-0 w-full bg-[#0a0c08] border-t border-[#364922] px-4 py-2 flex justify-between items-center z-50 text-[10px] text-gray-400 font-mono">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                <span>SYSTEM_ONLINE</span>
+            </div>
+            <div>
+                SESSION: 0x8812
+            </div>
+        </footer>
+    </div>
+    <script>
+        let seconds = 0;
+        const timerElement = document.getElementById('session-timer');
+        setInterval(() => {
+            seconds++;
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            const timeString = [hrs, mins, secs]
+                .map(v => v < 10 ? "0" + v : v)
+                .join(":");
+            if (timerElement) {
+                timerElement.innerText = timeString;
+            }
+        }, 1000);
+    </script>
+    <script>
+        // Stealth Mode Toggle Navigation
+        const stealthToggle = document.getElementById('stealth-toggle');
+        if (stealthToggle) {
+            stealthToggle.addEventListener('change', function () {
+                if (this.checked) {
+                    // Redirect to stealth mode page when toggle is ON
+                    window.location.href = 'santoshstelthmode.html';
+                }
+            });
+        }
+    </script>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal"
+        class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="bg-terminal-black border border-[#364922] shadow-2xl w-full max-w-sm mx-4">
+            <!-- Modal Header -->
+            <div class="bg-[#1a2310] px-4 py-3 border-b border-[#364922] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-sm">settings</span>
+                    <span class="text-xs font-mono text-primary font-bold tracking-[0.2em]">SYSTEM_SETTINGS</span>
+                </div>
+                <button onclick="toggleSettingsModal()" class="text-gray-400 hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-lg">close</span>
+                </button>
+            </div>
+            <!-- Modal Content -->
+            <div class="p-6 space-y-6">
+                <!-- Session Time Toggle -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-lg">timer</span>
+                        <div>
+                            <p class="text-white text-sm font-bold">SESSION_TIMER</p>
+                            <p class="text-gray-500 text-[10px] font-mono">Display active session duration</p>
+                        </div>
+                    </div>
+                    <div class="relative inline-flex items-center cursor-pointer">
+                        <input checked class="sr-only peer" id="session-timer-toggle" type="checkbox"
+                            onchange="toggleSessionTimer(this)" />
+                        <label class="flex items-center cursor-pointer" for="session-timer-toggle">
+                            <div
+                                class="relative w-10 h-5 bg-[#0a0c08] border border-[#364922] rounded-sm transition-colors peer-checked:border-primary">
+                                <div
+                                    class="session-timer-knob absolute top-0.5 left-0.5 w-3.5 h-3.5 bg-gray-500 rounded-sm transition-all duration-200 peer-checked:translate-x-5 peer-checked:bg-primary">
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <!-- Divider -->
+                <div class="h-px bg-[#364922]/50"></div>
+                <!-- Authorization Token -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary text-lg">key</span>
+                        <div>
+                            <p class="text-white text-sm font-bold">AUTH_TOKEN</p>
+                            <p class="text-gray-500 text-[10px] font-mono">Project access authorization</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#0a0c08] border border-primary/50 px-3 py-1.5">
+                        <span id="auth-token-display"
+                            class="text-primary font-mono text-xs font-bold tracking-wider">SANTOSH2024</span>
+                    </div>
+                </div>
+                <!-- Divider -->
+                <div class="h-px bg-[#364922]/50"></div>
+                <!-- Info -->
+                <div class="text-[10px] font-mono text-gray-500 space-y-1">
+                    <p>> SETTINGS_SAVED_LOCALLY</p>
+                    <p>> SESSION_PREFERENCES_ACTIVE</p>
+                    <p>> AUTH_TOKEN: SANTOSH2024</p>
+                </div>
+            </div>
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-[#364922] bg-[#1a2310]/50">
+                <button onclick="toggleSettingsModal()"
+                    class="w-full bg-primary text-black font-bold py-2 text-xs tracking-[0.2em] hover:bg-white transition-colors">
+                    CLOSE_SETTINGS
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Settings Modal Toggle
+        function toggleSettingsModal() {
+            const modal = document.getElementById('settings-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('settings-modal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                toggleSettingsModal();
+            }
+        });
+
+        // Session Timer Toggle
+        let timerInterval = null;
+        let isTimerRunning = true;
+
+        function toggleSessionTimer(checkbox) {
+            const timerDisplay = document.getElementById('session-timer');
+            const timerDisplayMobile = document.querySelector('footer.lg\\:hidden');
+
+            if (checkbox.checked) {
+                // Show timer
+                if (timerDisplay) {
+                    timerDisplay.parentElement.style.display = 'flex';
+                }
+                isTimerRunning = true;
+            } else {
+                // Hide timer
+                if (timerDisplay) {
+                    timerDisplay.parentElement.style.display = 'none';
+                }
+                isTimerRunning = false;
+            }
+        }
+
+        // Update the toggle knob styling based on checkbox state
+        const sessionTimerToggle = document.getElementById('session-timer-toggle');
+        if (sessionTimerToggle) {
+            sessionTimerToggle.addEventListener('change', function () {
+                const knob = this.closest('.relative').querySelector('.session-timer-knob');
+                if (this.checked) {
+                    knob.style.transform = 'translateX(1.25rem)';
+                    knob.style.backgroundColor = 'var(--primary-color)';
+                } else {
+                    knob.style.transform = 'translateX(0)';
+                    knob.style.backgroundColor = '#6b7280';
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>
